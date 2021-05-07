@@ -1,3 +1,5 @@
+These packages need to updated only once a year, usually in the month of April, watch https://tug.org/texlive/doc/texlive-en/texlive-en.html for finding out the update.
+
 ## Pre-requisites
 
 - Have maintainer access to this Repository. (Ask msys2org members [@lazka](https://github.com/lazka))
@@ -36,6 +38,9 @@
    ```
 8. Now run, these commands to update the `texlive-*` other than `texlive-bin` that is in `C:\MINGW-packages`(you previously cloned them) repository.
    ```cmd
+   msys2-texlive makepkgbuild C:\MINGW-packages
+   ```
+   ```cmd
    > msys2-texlive makepkgbuild C:\MINGW-packages
     Getting https://mirror.ctan.org.
     Try: 1/10
@@ -51,7 +56,7 @@
     gpg: key 0D5E5D9106BAB6BC: "TeX Live Distribution <tex-live@tug.org>" not changed
     gpg: Total number processed: 1
     gpg:              unchanged: 1
-    gpg: Signature made Thu May  6 05:22:56 2021 IST
+    gpg: Signature made Thu May  6 05:22:56 2021 JST
     gpg:                using RSA key 4CE1877E19438C70
     gpg: Good signature from "TeX Live Distribution <tex-live@tug.org>" [unknown]
     gpg: WARNING: This key is not certified with a trusted signature!
@@ -60,4 +65,16 @@
         Subkey fingerprint: D8F2 F860 57A8 57E4 2A88  106A 4CE1 877E 1943 8C70
     Parsing texlive.tlpdb
     ```
-[todo]
+9. Now you can see it changed things in `C:\MINGW-packages`, and it's time to update the binary package `texlive-bin`(requires some more work :wink:).
+
+10. First go to, https://github.com/TeX-Live/texlive-source and find the commit message like `tardate 2021` or something and copy the commit id.
+11. Then run this, (remember to replace `<the commit you copied>` with the commit you copied in the previous step :wink:)
+    ```cmd
+    > msys2-texlive makepkgbuild C:\MINGW-packages --texlive-bin --source-commit="<the commit you copied>"
+    ```
+    This will update the `texlive-bin` package in `C:\MINGW-packages`.
+12. Now, time for patching(usually no work is needed), check whether the previous patches there are needed. If not needed remove. Try [building the package](https://www.msys2.org/wiki/Creating-Packages/#building) and check if things compile properly without any error.
+13. If everything works as expected without any error, go to `C:\MINGW-packages` and commit and push the package to your fork and make a PR. See [this guide](https://www.msys2.org/wiki/Creating-Packages/#commit) for help.
+14. Someone from the MSYS2 team, will review and merge the PR. You should make sure the Pacman hooks don't fail there. Also, try and test the built binaries from CI locally by compiling a simple document.
+
+Great you have updated the texlive package for MSYS2.
